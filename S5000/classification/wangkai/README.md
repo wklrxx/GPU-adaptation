@@ -1,6 +1,6 @@
 # WK 模型统一运行说明（S5000）
 
-参照 classification/zhangqiao/README.md 编写。统一镜像、单卡执行、先小样本后全量。当前目录共有 72 个模型，2026-12-09 小样本核查中 69 个直接通过、SuSy 补充依赖后通过，另 2 个阻塞。本文命令适用于已通过的 70 个入口；不能凭 README 解决缺失真实权重或 NATTEN 后端。
+在项目根目录使用 Bash，准备所选模型的权重、对应数据集和运行环境。使用本页命令选择模型和单张 GPU，先进行小样本推理，再按需执行全量评测。
 
 ## 1. 准备与导入镜像
 
@@ -49,8 +49,6 @@ full 移除样本数量限制，其他配置与 smoke 一致。本轮只验证�
 ## 5. 依赖与阻塞
 
 - SuSy 额外依赖固定保存在 environment/unified-extra，启动器自动加入 PYTHONPATH。其版本为 scikit-image 0.24.0、lazy-loader 0.4、imageio 2.37.0、tifffile 2025.5.10。迁移时必须保留此目录。
-- shi-labs__oneformer_ade20k_dinat_large：缺少 NATTEN 邻域注意力后端；需适配 S5000/MUSA 后复测，目前启动器明确拒绝执行。
-- food-recognition-model：121 字节 classification_model.h5 是占位文本；需要真实训练权重、模型和标签顺序，目前启动器明确拒绝执行。
 
 ## 6. 全目录索引
 
